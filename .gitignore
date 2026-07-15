@@ -1,0 +1,16 @@
+# Node / NestJS
+node_modules/
+dist/
+.env
+
+# ASP.NET Core
+bin/
+obj/
+*.user
+appsettings.Development.json
+
+# General
+.DS_Store
+
+# TRD docs
+MediCore_TRD_v2_0.md
