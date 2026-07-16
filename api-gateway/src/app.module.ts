@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import * as Joi from 'joi';
 import configuration from './config/configuration';
+import { ProxyModule } from './proxy/proxy.module';
 
 @Module({
   imports: [
@@ -22,6 +23,7 @@ import configuration from './config/configuration';
         RECORDS_SERVICE_URL: Joi.string().uri().required(),
       }),
     }),
+    ProxyModule,
   ],
   controllers: [],
   providers: [],
