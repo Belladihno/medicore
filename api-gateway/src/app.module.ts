@@ -1,8 +1,11 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
-import * as Joi from 'joi';
+import Joi from 'joi';
 import configuration from './config/configuration';
 import { ProxyModule } from './proxy/proxy.module';
+import { AuthModule } from './auth/auth.module';
+import { RoutesModule } from './routes/routes.module';
+import { HealthModule } from './health/health.module';
 
 @Module({
   imports: [
@@ -24,8 +27,9 @@ import { ProxyModule } from './proxy/proxy.module';
       }),
     }),
     ProxyModule,
+    AuthModule,
+    RoutesModule,
+    HealthModule,
   ],
-  controllers: [],
-  providers: [],
 })
 export class AppModule {}

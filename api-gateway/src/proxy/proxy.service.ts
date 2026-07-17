@@ -2,7 +2,6 @@ import { Injectable, Logger, HttpException, HttpStatus } from '@nestjs/common';
 import { HttpService } from '@nestjs/axios';
 import { lastValueFrom } from 'rxjs';
 import { AxiosError, AxiosRequestConfig } from 'axios';
-import * as crypto from 'node:crypto';
 
 export interface ProxyForwardOptions {
   targetUrl: string;
@@ -107,8 +106,7 @@ export class ProxyService {
       headers['x-user-role'] = userRole;
     }
 
-    headers['x-request-id'] =
-      incomingHeaders['x-request-id'] || crypto.randomUUID();
+    headers['x-request-id'] = incomingHeaders['x-request-id'];
 
     return headers;
   }
@@ -164,10 +162,7 @@ export class ProxyService {
         throw new HttpException(data, status);
       }
 
-      if (
-        status === HttpStatus.SERVICE_UNAVAILABLE &&
-        attempt < this.maxRetries
-      ) {
+      if (status === 503 && attempt < this.maxRetries) {
         return this.retry(config, options, attempt);
       }
 
